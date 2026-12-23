@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apps - Landing Page (ЛР №7)</title>
+    <!-- Библиотека Animate.css из ЛР №5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Секция 1: Первый экран (Hero) -->
+    <section class="hero" id="heroSection">
+        <div class="container">
+            <header class="header">
+                <!-- Элемент для JS-изменения стилей №1: клик по логотипу меняет фон секции и трансформацию логотипа -->
+                <div class="logo animate__animated animate__pulse animate__infinite" id="logoBtn" title="Нажмите, чтобы изменить тему">
+                    <img src="img/logo.png" alt="Apps Logo">
+                </div>
+            </header>
+            
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Мы Вам поможем, даже если Вы этого не хотите!</h1>
+                    <p>Наша компания сама создаст для Вас дизайн, нарисует картинки и напишет код. Вам остается только оплатить счет! 😉</p>
+                    <a href="#callback" class="btn">Готов заказать...</a>
+                </div>
+                <div class="hero-image">
+                    <img src="img/header-img.png" alt="Smartphone" class="phone-img animate__animated animate__fadeInRight" id="phoneImg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 2: Что Вам необходимо? -->
+    <section class="features">
+        <div class="container">
+            <!-- Элемент для JS-изменения стилей №2: клик по заголовку скрывает/показывает сетку и меняет цвет -->
+            <h2 class="section-title custom-float" id="featuresTitle" title="Нажмите, чтобы скрыть/показать блоки">
+                Что Вам необходимо? <img src="img/f6.png" alt="Pencil" class="title-icon">
+            </h2>
+            
+            <div class="features-grid" id="featuresGrid">
+                <div class="feature-item">
+                    <img src="img/f5.png" alt="Важное">
+                    <h3>Что-то важное!</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+                <div class="feature-item">
+                    <img src="img/f4.png" alt="Может быть" class="custom-wobble">
+                    <h3>А может быть это?</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+                <div class="feature-item">
+                    <img src="img/f3.png" alt="Тоже">
+                    <h3>Возможно, и это тоже!!!</h3>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция 3: Форма заказа обратного звонка (Задание 1 - HTML5 валидация) -->
+    <section class="contact-form" id="callback">
+        <div class="container">
+            <h2>Форма заказа обратного звонка</h2>
+            
+            <form action="#" method="POST" id="callbackForm">
+                <!-- Валидация HTML5: required, minlength, pattern -->
+                <input 
+                    type="text" 
+                    name="username" 
+                    placeholder="Ваше имя (не 'admin123')" 
+                    required 
+                    minlength="2" 
+                    maxlength="30"
+                    title="Введите имя (от 2 до 30 символов)">
+
+                <input 
+                    type="email" 
+                    name="email" 
+                    placeholder="E-mail (рабочий, не info@mail.ru)" 
+                    required
+                    title="Введите корректный email">
+
+                <input 
+                    type="tel" 
+                    name="phone" 
+                    placeholder="Телефон (мы не спим, честно!)" 
+                    required 
+                    pattern="[0-9+\-\s\(\)]{10,18}"
+                    title="Введите телефон (10-18 цифр/символов)">
+
+                <textarea 
+                    name="message" 
+                    placeholder="Расскажите о вашей IT-боли: Excel, бумажки, хаос?" 
+                    required 
+                    minlength="10"
+                    maxlength="500"></textarea>
+
+                <button type="submit" class="btn">Спасите мой бизнес!</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Секция 4: Вторая форма с JS-валидацией (Задания 2, 3, 4) -->
+    <section class="subscribe-form">
+        <div class="container">
+            <h2>Подписка на закрытый IT-клуб</h2>
+            <p class="form-desc">Заполните форму, чтобы получать лайфхаки по автоматизации бизнеса. (Валидация на JS)</p>
+
+            <!-- Атрибут novalidate отключает встроенную браузерную валидацию -->
+            <form id="clubForm" novalidate>
+                <div class="form-group">
+                    <label for="clubName">Имя и фамилия (текст, мин. 3 символа):</label>
+                    <input type="text" id="clubName" name="clubName" placeholder="Иван Иванов">
+                    <span class="error-msg" id="err-clubName"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubEmail">Рабочий E-mail:</label>
+                    <input type="text" id="clubEmail" name="clubEmail" placeholder="director@company.ru">
+                    <span class="error-msg" id="err-clubEmail"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubAge">Ваш возраст (число от 18 до 99):</label>
+                    <input type="number" id="clubAge" name="clubAge" placeholder="25">
+                    <span class="error-msg" id="err-clubAge"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="clubPassword">Придумайте пароль (мин. 6 символов, хотя бы 1 цифра):</label>
+                    <input type="password" id="clubPassword" name="clubPassword" placeholder="••••••">
+                    <span class="error-msg" id="err-clubPassword"></span>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="clubAgree" name="clubAgree">
+                        Согласен на обработку данных и получение рассылки
+                    </label>
+                    <span class="error-msg" id="err-clubAgree"></span>
+                </div>
+
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+
+            <!-- Блок для вывода считанных данных (Задание 4) -->
+            <div id="clubResult" class="result-box"></div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p>© Все на этом сайте защищено</p>
+            <p>БагФикс.ру - Чиним то, что другие сломали (и то, что сломали сами)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+/* Базовые настройки (для экранов 1200px и выше) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Кнопки + transition из ЛР5 */
+.btn {
+    display: inline-block;
+    background-color: #fcd34d;
+    color: #333;
+    padding: 15px 40px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 16px;
+    border: 1px solid #000;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ffbe0b;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Секция 1: Hero */
+.hero {
+    background: linear-gradient(135deg, #6b73ff 0%, #4ea8de 100%);
+    color: #fff;
+    padding-bottom: 100px;
+    transition: background 0.5s ease;
+}
+
+.header {
+    padding: 30px 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.logo img {
+    height: 30px;
+}
+
+.hero-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    gap: 30px;
+}
+
+.hero-text {
+    flex: 1;
+    max-width: 500px;
+}
+
+.hero-text h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    font-weight: bold;
+}
+
+.hero-text p {
+    font-size: 18px;
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.phone-img {
+    max-width: 100%;
+    height: auto;
+    transform: rotate(-15deg);
+    filter: drop-shadow(10px 20px 30px rgba(0,0,0,0.3));
+    transition: opacity 0.3s ease;
+}
+
+/* Секция 2: Features */
+.features {
+    background-color: #f8f9fa;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 32px;
+    margin-bottom: 60px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.title-icon {
+    height: 35px;
+}
+
+.features-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+}
+
+.feature-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.feature-item img {
+    height: 90px;
+    margin-bottom: 25px;
+    object-fit: contain;
+}
+
+.feature-item h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.feature-item p {
+    font-size: 15px;
+    color: #666;
+    max-width: 250px;
+}
+
+/* Секция 3: Форма заказа (HTML5) */
+.contact-form {
+    background-color: #eef2f5;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.contact-form h2 {
+    font-size: 32px;
+    margin-bottom: 40px;
+    font-weight: bold;
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: #6b73ff;
+    box-shadow: 0 0 10px rgba(107, 115, 255, 0.4);
+}
+
+.contact-form input:invalid:not(:placeholder-shown),
+.contact-form textarea:invalid:not(:placeholder-shown) {
+    border-color: #e63946;
+}
+
+.contact-form input:valid:not(:placeholder-shown),
+.contact-form textarea:valid:not(:placeholder-shown) {
+    border-color: #2a9d8f;
+}
+
+.contact-form textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.contact-form .btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Секция 4: Вторая форма (JS-валидация) */
+.subscribe-form {
+    background-color: #ffffff;
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid #e0e0e0;
+}
+
+.subscribe-form h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.form-desc {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+#clubForm {
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: left;
+    background: #f9fafb;
+    padding: 30px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="password"] {
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.error-msg {
+    color: #e63946;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 18px;
+    font-weight: bold;
+}
+
+.input-error {
+    border-color: #e63946 !important;
+    background-color: #fff5f5;
+}
+
+.result-box {
+    max-width: 550px;
+    margin: 25px auto 0;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #e8f5e9;
+    border: 1px solid #2a9d8f;
+    color: #1b4332;
+    display: none;
+    text-align: left;
+}
+
+/* Подвал */
+.footer {
+    background: linear-gradient(135deg, #6b73ff 0%, #4ea8de 100%);
+    color: #fff;
+    text-align: center;
+    padding: 40px 0;
+    font-size: 15px;
+}
+
+.footer p {
+    margin-bottom: 5px;
+}
+
+/* @keyframes из ЛР5 */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.custom-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes wobble {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(8deg); }
+}
+
+.custom-wobble {
+    animation: wobble 2.5s ease-in-out infinite;
+}
+
+/* =====================================================================
+   АДАПТИВНОСТЬ (ЛР №8) - МЕДИА-ЗАПРОСЫ
+   ===================================================================== */
+
+/* 1. От 992px до 1199px: Планшеты и небольшие ноутбуки */
+@media screen and (max-width: 1199px) {
+    .container {
+        max-width: 960px;
+        padding: 0 25px;
+    }
+
+    /* Немного уменьшаем заголовок и отступы, чтобы контент не сжимался */
+    .hero {
+        padding-bottom: 80px;
+    }
+
+    .hero-text h1 {
+        font-size: 38px;
+    }
+
+    .hero-text p {
+        font-size: 17px;
+        margin-bottom: 25px;
+    }
+
+    .phone-img {
+        max-width: 85%;
+    }
+
+    /* В сетке преимуществ делаем 2 колонки (2 + 1 по центру) */
+    .features-grid {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .feature-item {
+        flex: 0 1 calc(50% - 35px);
+        min-width: 240px;
+    }
+
+    .feature-item:last-child {
+        flex-basis: 100%;
+        max-width: 300px;
+    }
+
+    .features,
+    .contact-form,
+    .subscribe-form {
+        padding: 65px 0;
+    }
+}
+
+/* 2. От 768px до 991px (и меньше): Мобильные устройства */
+@media screen and (max-width: 991px) {
+    .container {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+
+    /* Шапка и логотип по центру */
+    .header {
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    .logo {
+        justify-content: center;
+    }
+
+    /* Hero: одна колонка, крупный читаемый шрифт, кнопка на всю ширину */
+    .hero {
+        padding-bottom: 60px;
+        text-align: center;
+    }
+
+    .hero-content {
+        flex-direction: column;
+        padding-top: 20px;
+        gap: 40px;
+    }
+
+    .hero-text {
+        max-width: 100%;
+    }
+
+    .hero-text h1 {
+        font-size: 34px; /* Увеличенный/читаемый размер для мобильных */
+        margin-bottom: 20px;
+    }
+
+    .hero-text p {
+        font-size: 18px; /* Крупный читаемый текст */
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    /* Удобная для пальца кнопка */
+    .btn {
+        width: 100%;
+        padding: 18px 25px;
+        font-size: 18px;
+        min-height: 54px;
+    }
+
+    .hero-image {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .phone-img {
+        max-width: 280px;
+        transform: rotate(-10deg);
+    }
+
+    /* Секция преимуществ: строго в одну колонку */
+    .features {
+        padding: 50px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+        margin-bottom: 40px;
+    }
+
+    .features-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 35px;
+    }
+
+    .feature-item {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .feature-item h3 {
+        font-size: 22px;
+    }
+
+    .feature-item p {
+        font-size: 17px;
+        max-width: 100%;
+    }
+
+    /* Формы: удобные поля и кнопки для касания */
+    .contact-form,
+    .subscribe-form {
+        padding: 50px 0;
+    }
+
+    .contact-form h2,
+    .subscribe-form h2 {
+        font-size: 26px;
+        margin-bottom: 25px;
+    }
+
+    .contact-form form,
+    #clubForm {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .form-group input[type="text"],
+    .form-group input[type="number"],
+    .form-group input[type="password"] {
+        padding: 16px 18px;
+        font-size: 17px; /* Крупнее для мобильных (защита от автозума) */
+    }
+
+    .form-group label {
+        font-size: 16px;
+    }
+
+    #clubForm {
+        padding: 20px 15px;
+    }
+
+    .checkbox-group label {
+        font-size: 16px;
+        align-items: flex-start;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .footer {
+        padding: 30px 0;
+        font-size: 16px;
+    }
+}
